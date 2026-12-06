@@ -1,0 +1,4 @@
+mcp[cli]<3,>=2
+pymupdf
+pymupdf4llm
+tiktoken
