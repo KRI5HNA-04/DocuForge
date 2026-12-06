@@ -14,8 +14,8 @@ No cloud services. No external AI APIs. Just local document processing.
 
 - **PDF to Markdown:** Convert PDF documents into Markdown (`.md`).
 - **Drag & Drop:** Upload PDF documents through a simple web interface.
-- **Markdown Preview:** Preview the extracted Markdown before downloading.
-- **Download:** Save the converted Markdown file locally.
+- **Markdown Preview:** Preview extracted Markdown before downloading.
+- **Download:** Save converted Markdown files locally.
 - **Local Processing:** Documents are processed on your machine without external document uploads.
 
 ### Planned Features
@@ -45,12 +45,13 @@ No cloud services. No external AI APIs. Just local document processing.
 docuforge/
 │
 ├── app.py
+├── setup.sh
+├── run.sh
 ├── requirements.txt
 ├── .gitignore
 │
 ├── docuforge/
 │   ├── __init__.py
-│   │
 │   ├── core/
 │   │   ├── __init__.py
 │   │   └── file_handler.py
@@ -65,11 +66,13 @@ docuforge/
 
 ## 🚀 Getting Started
 
+DocuForge is designed to be simple to install and run.
+
 ### Prerequisites
 
-- Python 3.12
 - Git
-- pip
+- Python 3.12
+- macOS or Linux (Windows support can be added)
 
 ### 1. Clone the repository
 
@@ -79,72 +82,60 @@ git clone https://github.com/YOUR_USERNAME/docuforge.git
 cd docuforge
 ```
 
-### 2. Create a virtual environment
+### 2. Run the setup script
 
 ```bash
-python3.12 -m venv .venv
+chmod +x setup.sh run.sh
+
+./setup.sh
 ```
 
-Activate it:
+The setup script automatically:
 
-**macOS / Linux**
+- Creates a Python virtual environment.
+- Installs the required dependencies.
+- Prepares the local application environment.
+
+### 3. Launch DocuForge
 
 ```bash
-source .venv/bin/activate
+./run.sh
 ```
 
-**Windows**
+That's it!
 
-```powershell
-.venv\Scripts\activate
-```
+Your browser will automatically open the DocuForge interface at:
 
-### 3. Install dependencies
+**http://localhost:8501**
 
-```bash
-python -m pip install --upgrade pip
-
-pip install -r requirements.txt
-```
-
-### 4. Start DocuForge
-
-```bash
-streamlit run app.py
-```
-
-The application will be available at:
-
-```text
-http://localhost:8501
-```
+No manual dependency installation or virtual environment configuration required.
 
 ## 📖 Usage
 
-1. Start DocuForge using the command above.
-2. Open the application in your browser.
-3. Drag and drop a PDF document into the upload area.
-4. Click **Convert to Markdown**.
-5. Preview the generated Markdown.
-6. Download the resulting `.md` file.
+1. Launch DocuForge using `./run.sh`.
+2. Drag and drop a PDF document into the upload area.
+3. Click **Convert to Markdown**.
+4. Preview the generated Markdown.
+5. Download the resulting `.md` file.
 
-Your document is processed locally, and the generated Markdown can be saved directly to your computer.
+All document processing happens locally on your machine.
 
 ## 🔒 Privacy & Security
 
-DocuForge is designed with a local-first approach.
+DocuForge follows a local-first processing approach.
 
 - Documents are not intentionally transmitted to external processing services.
 - No external AI APIs are required.
 - No cloud storage is required.
-- PDF processing takes place on the local machine.
-- Uploaded files are handled using temporary local storage.
+- PDF processing happens on the local machine.
+- Temporary files are handled locally.
+- Streamlit usage statistics are disabled by default.
 
 For enterprise deployments, users should still follow their organization's security policies and review dependencies before installation.
 
 ## 🗺️ Roadmap
 
-| Version | Planned Scope |
+| Version | Scope |
 |---|---|
 | v0.1 | PDF to Markdown conversion |
 | v0.2 | Advanced PDF operations |
@@ -165,7 +156,7 @@ Contributions, suggestions and bug reports are welcome!
 
 ## 📜 License
 
-This project is intended to be open source. The license will be specified in the repository's `LICENSE` file.
+See the `LICENSE` file for licensing information.
 
 ---
 
