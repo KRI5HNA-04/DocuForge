@@ -1,163 +1,346 @@
-# 📄 DocuForge
+# DocuForge
 
-**A local-first document processing toolkit.**
+### Local-first document intelligence for AI assistants.
 
-DocuForge is an open-source document utility designed to process files locally, without uploading sensitive documents to external servers.
+[![PyPI version](https://img.shields.io/pypi/v/docuforge-local)](https://pypi.org/project/docuforge-local/)
+[![Python](https://img.shields.io/pypi/pyversions/docuforge-local)](https://pypi.org/project/docuforge-local/)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![MCP](https://img.shields.io/badge/Protocol-MCP-green)](https://modelcontextprotocol.io/)
 
-The initial release focuses on converting PDF documents into clean, structured Markdown files using a simple drag-and-drop interface.
+**DocuForge** is a local-first document processing tool that connects your PDF documents to AI assistants through the Model Context Protocol (MCP).
 
-No cloud services. No external AI APIs. Just local document processing.
+It enables AI coding assistants such as Claude Code and Cursor to inspect PDF files, extract their content into Markdown, optimize extracted text, and estimate token usage — without requiring you to upload your documents to an external document-processing service.
 
-## ✨ Features
+---
 
-### Currently Available
+## Why DocuForge?
 
-- **PDF to Markdown:** Convert PDF documents into Markdown (`.md`).
-- **Drag & Drop:** Upload PDF documents through a simple web interface.
-- **Markdown Preview:** Preview extracted Markdown before downloading.
-- **Download:** Save converted Markdown files locally.
-- **Local Processing:** Documents are processed on your machine without external document uploads.
+Working with large PDF documents through AI assistants can be inefficient.
 
-### Planned Features
+- Large documents consume significant context-window space.
+- Extracting structured content from PDFs can be difficult.
+- Repeated headers, footers, and unnecessary whitespace add noise.
+- Manually converting documents into Markdown takes time.
+- AI assistants need controlled access to local documents.
 
-- [ ] Merge multiple PDF documents
-- [ ] Split PDF documents
-- [ ] Rotate PDF pages
-- [ ] Compress PDF files
-- [ ] Extract text and images
-- [ ] OCR support for scanned PDFs
-- [ ] Improved table and layout extraction
-- [ ] Batch PDF processing
-- [ ] Additional document format conversions
-- [ ] Desktop application
+DocuForge addresses these problems by providing a reusable document-processing layer that AI assistants can access through MCP.
 
-## 🛠️ Tech Stack
+## Features
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application |
-| Streamlit | User interface |
-| PyMuPDF4LLM | PDF-to-Markdown conversion |
+- **PDF Inspection:** Extract document metadata, page count, file size, title, and author.
+- **PDF-to-Markdown Conversion:** Convert PDF documents into Markdown using PyMuPDF4LLM.
+- **Document Optimization:** Normalize whitespace and remove repeated headers and footers.
+- **Token Analytics:** Estimate token counts before and after optimization using `tiktoken`.
+- **MCP Integration:** Expose document-processing capabilities to AI assistants.
+- **Local-First Processing:** Process documents on your own machine.
+- **Directory Access Control:** Restrict document access to a configured directory.
+- **CLI Installation:** Install and configure DocuForge without cloning the source repository.
 
-## 📁 Project Structure
+## Architecture
 
 ```text
-docuforge/
-│
-├── app.py
-├── setup.sh
-├── run.sh
-├── requirements.txt
-├── .gitignore
-│
-├── docuforge/
-│   ├── __init__.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   └── file_handler.py
-│   │
-│   └── converters/
-│       ├── __init__.py
-│       └── pdf_to_md.py
-│
-└── .streamlit/
-    └── config.toml
+             AI Assistant
+          Claude Code / Cursor
+                   |
+                   | MCP Protocol
+                   |
+                   v
+          +-------------------+
+          |    DocuForge      |
+          |    MCP Server     |
+          +-------------------+
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+       Inspect  Convert  Optimize
+          |        |        |
+          +--------+--------+
+                   |
+                   v
+          +-------------------+
+          | Document Processor|
+          +-------------------+
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+        PyMuPDF  Markdown  Token
+        4LLM     Optimizer Analytics
+                   |
+                   v
+          Local PDF Documents
 ```
 
-## 🚀 Getting Started
-
-DocuForge is designed to be simple to install and run.
+## Installation
 
 ### Prerequisites
 
-- Git
-- Python 3.12
-- macOS or Linux (Windows support can be added)
+- macOS, Linux, or Windows
+- Python 3.12–3.14
+- pipx
+- Claude Code or Cursor (for MCP integration)
 
-### 1. Clone the repository
+### 1. Install pipx
 
-```bash
-git clone https://github.com/YOUR_USERNAME/docuforge.git
-
-cd docuforge
-```
-
-### 2. Run the setup script
+**macOS:**
 
 ```bash
-chmod +x setup.sh run.sh
-
-./setup.sh
+brew install pipx
+pipx ensurepath
 ```
 
-The setup script automatically:
+Restart your terminal after configuring PATH.
 
-- Creates a Python virtual environment.
-- Installs the required dependencies.
-- Prepares the local application environment.
-
-### 3. Launch DocuForge
+**Linux:**
 
 ```bash
-./run.sh
+python3 -m pip install --user pipx
+python3 -m pipx ensurepath
 ```
 
-That's it!
+**Windows:**
 
-Your browser will automatically open the DocuForge interface at:
+```powershell
+py -m pip install --user pipx
+py -m pipx ensurepath
+```
 
-**http://localhost:8501**
+### 2. Install DocuForge
 
-No manual dependency installation or virtual environment configuration required.
+Install directly from PyPI:
 
-## 📖 Usage
+```bash
+pipx install docuforge-local
+```
 
-1. Launch DocuForge using `./run.sh`.
-2. Drag and drop a PDF document into the upload area.
-3. Click **Convert to Markdown**.
-4. Preview the generated Markdown.
-5. Download the resulting `.md` file.
+No repository cloning or manual dependency installation is required.
 
-All document processing happens locally on your machine.
+### 3. Configure DocuForge
 
-## 🔒 Privacy & Security
+Run:
 
-DocuForge follows a local-first processing approach.
+```bash
+docuforge setup
+```
 
-- Documents are not intentionally transmitted to external processing services.
-- No external AI APIs are required.
-- No cloud storage is required.
-- PDF processing happens on the local machine.
-- Temporary files are handled locally.
-- Streamlit usage statistics are disabled by default.
+DocuForge asks you to select a directory that it is allowed to access.
 
-For enterprise deployments, users should still follow their organization's security policies and review dependencies before installation.
+The default directory is:
 
-## 🗺️ Roadmap
+```text
+~/Documents/DocuForge
+```
 
-| Version | Scope |
+You can choose another absolute directory during setup.
+
+Configuration is stored at:
+
+```text
+~/.docuforge/config.toml
+```
+
+Place your PDF documents inside the configured directory.
+
+## MCP Integration
+
+DocuForge exposes its document-processing functionality through an MCP server.
+
+### Claude Code
+
+Install the integration:
+
+```bash
+docuforge mcp install --client claude
+```
+
+Verify the connection:
+
+```bash
+claude mcp list
+```
+
+Restart Claude Code if it was already running.
+
+### Cursor
+
+Install the integration:
+
+```bash
+docuforge mcp install --client cursor
+```
+
+This generates the Cursor MCP configuration at:
+
+```text
+~/.cursor/mcp.json
+```
+
+Restart Cursor to load the MCP server.
+
+## Available MCP Tools
+
+DocuForge currently exposes three MCP tools.
+
+| Tool | Description |
 |---|---|
-| v0.1 | PDF to Markdown conversion |
-| v0.2 | Advanced PDF operations |
-| v0.3 | OCR and batch processing |
-| v0.4 | Additional document utilities |
-| v0.5 | Desktop application |
-| v1.0 | Enterprise-ready document toolkit |
+| `inspect_pdf` | Inspect PDF metadata and document properties |
+| `convert_pdf` | Convert PDF content into Markdown |
+| `optimize_pdf` | Optimize extracted Markdown and return token statistics |
 
-## 🤝 Contributing
+### 1. Inspect PDF
 
-Contributions, suggestions and bug reports are welcome!
+Ask your AI assistant:
+
+```text
+Use DocuForge to inspect sample.pdf.
+
+Tell me:
+- Number of pages
+- File size
+- Document title
+- Author
+- Whether the PDF is encrypted
+```
+
+### 2. Convert PDF to Markdown
+
+```text
+Use DocuForge to convert sample.pdf into Markdown.
+
+Preserve the document structure and display the extracted content.
+```
+
+### 3. Optimize PDF
+
+```text
+Use DocuForge to optimize sample.pdf.
+
+Show me:
+- Original token count
+- Optimized token count
+- Tokens reduced
+- Percentage reduction
+- Optimized Markdown
+```
+
+Token counts are estimates based on the `cl100k_base` tokenizer. They may differ from the actual token counts used by Claude, Gemini, or other models.
+
+## Security and Document Access
+
+DocuForge is designed around local document processing and controlled filesystem access.
+
+- Documents are processed locally.
+- The MCP server restricts PDF access to the configured directory.
+- Paths outside the allowed directory are rejected.
+- Only PDF files are accepted by the current MCP tools.
+- PDF files larger than 100 MB are rejected.
+- The MCP server uses standard input/output (STDIO) transport.
+
+**Important:** Your AI assistant can receive extracted document content as part of its conversation. Local processing does not mean that the content is never transmitted to the AI provider. Follow your organization's data-handling policies.
+
+## CLI Reference
+
+| Command | Description |
+|---|---|
+| `docuforge --help` | Display CLI help |
+| `docuforge setup` | Configure the document directory |
+| `docuforge mcp install --client claude` | Configure Claude Code |
+| `docuforge mcp install --client cursor` | Configure Cursor |
+
+## Development Setup
+
+Want to contribute or run DocuForge from source?
+
+Clone the repository:
+
+```bash
+git clone https://github.com/KRI5HNA-04/DocuForge.git
+cd DocuForge
+```
+
+Create a virtual environment:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the project in editable mode:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Run the CLI:
+
+```bash
+docuforge --help
+```
+
+Run tests:
+
+```bash
+pytest
+```
+
+Note: The development dependency group should be added to `pyproject.toml` before using the optional `.[dev]` installation command.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Language | Python |
+| PDF Processing | PyMuPDF, PyMuPDF4LLM |
+| Token Analytics | tiktoken |
+| AI Integration | Model Context Protocol |
+| MCP SDK | Python MCP SDK |
+| CLI | argparse |
+| Packaging | setuptools |
+| Distribution | PyPI, pipx |
+| CI/CD | GitHub Actions |
+
+## Roadmap
+
+DocuForge is under active development.
+
+Planned improvements include:
+
+- [ ] Document quality validation
+- [ ] Better handling of complex PDF tables
+- [ ] OCR support and scanned-document detection
+- [ ] Page-level document extraction
+- [ ] Intelligent document chunking
+- [ ] Semantic document search
+- [ ] Hybrid retrieval using keyword and vector search
+- [ ] SQLite-based local document indexing
+- [ ] Additional MCP tools for document search and retrieval
+- [ ] Improved support for enterprise document workflows
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Implement your changes.
-4. Add appropriate tests.
+4. Add or update tests.
 5. Submit a pull request.
 
-## 📜 License
+For bugs and feature requests, open an issue:
 
-See the `LICENSE` file for licensing information.
+[GitHub Issues](https://github.com/KRI5HNA-04/DocuForge/issues)
+
+## License
+
+DocuForge is distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)**.
+
+See the [LICENSE](LICENSE) file for details.
+
+Third-party dependencies have their own licensing terms. In particular, review the PyMuPDF licensing requirements before redistributing or using DocuForge commercially.
 
 ---
 
-**DocuForge — Your documents. Your machine. Your control.**
+**Built for developers who want their AI assistants to work with documents more intelligently.**
+
+[GitHub Repository](https://github.com/KRI5HNA-04/DocuForge) · [PyPI Package](https://pypi.org/project/docuforge-local/)
